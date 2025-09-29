@@ -5,6 +5,7 @@ namespace App\Http\Controllers\backend;
 use App\Models\Vendor;
 use App\Models\User;
 use App\Models\VendorRole;
+use App\Models\VendorBasicInfo;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Yajra\DataTables\Facades\DataTables;
@@ -83,6 +84,20 @@ class VendorController extends Controller
                 'status' => $vendor->status,
             ];
             User::create($userData);
+
+            $vendorBasicInfoData['vendor_id'] = $vendor->id;
+            $vendorBasicInfoData['title'] = $vendor->name;
+            $vendorBasicInfoData['meta_keywords'] = $vendor->name;
+            $vendorBasicInfoData['meta_description'] = $vendor->name;
+            $vendorBasicInfoData['logo'] = null;
+            $vendorBasicInfoData['favicon'] = null;
+            $vendorBasicInfoData['phone'] = $data['phone'];
+            $vendorBasicInfoData['telephone'] = $data['phone'];
+            $vendorBasicInfoData['fax'] = $data['phone'];
+            $vendorBasicInfoData['email'] = $data['email'];
+            $vendorBasicInfoData['location'] = $data['address'];
+            $vendorBasicInfoData['address'] = $data['address'];
+            VendorBasicInfo::create($vendorBasicInfoData);
 
             DB::commit();
 

@@ -54,31 +54,6 @@ class BasicInfoController extends Controller
             }
         }
 
-
-
-        // if(isset($data['logo'])){
-        //     $fileName = 'logo-'. time().'.'. $data['logo']->getClientOriginalExtension();
-        //     $data['logo']->move(public_path('uploads/basic-info'), $fileName);
-        //     $data['logo'] = $fileName;
-
-        //     $imagePath = public_path('uploads/basic-info/'.$basicInfo->logo);
-        //     if($basicInfo->logo) unlink($imagePath);
-
-        // }else unset($data['logo']);
-
-        // if(isset($data['favicon'])){
-        //     $fileName = 'favicon-'. time().'.'. $data['favicon']->getClientOriginalExtension();
-        //     $data['favicon']->move(public_path('uploads/basic-info/'), $fileName);
-        //     $data['favicon'] = $fileName;
-
-        //     $imagePath = public_path('uploads/basic-info/'.$basicInfo->favicon);
-        //     if($basicInfo->favicon) unlink($imagePath);
-
-        // }else unset($data['favicon']);
-
-
-
-
         $basicInfo->update($data);
         return redirect()->route('basic-infos.index')->with('alert',['messageType'=>'success','message'=>'Data Updated Successfully!']);
 
